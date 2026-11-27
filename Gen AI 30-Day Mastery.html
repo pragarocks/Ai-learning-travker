@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GenAI 30D" />
+  <title>Gen AI 30-Day Mastery</title>
+
+  <!-- Inline SVG Favicon for Mobile Home Screen & Browser Tab -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='none' stroke='%233b82f6' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='24' fill='%233b82f6'%3EAI%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090e1a',
+              900: '#0f172a',
+              850: '#131d33',
+              800: '#1a2540',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #090e1a;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Subtle scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+
+    /* Tabular numbers for crisp countdowns */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glow utilities */
+    .glow-blue {
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+    }
+    .glow-amber {
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+    }
+    .timer-ring-transition {
+      transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease;
+    }
+
+    /* Time input dark scheme */
+    input[type="time"] {
+      color-scheme: dark;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-navy-950 text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-200 pb-14">
+
+  <!-- Main Mobile-First Container -->
+  <div class="w-full max-w-lg mx-auto px-3.5 sm:px-5 pt-4 space-y-4">
+
+    <!-- 1. HEADER & PROGRESS DASHBOARD -->
+    <header class="bg-navy-900/90 backdrop-blur border border-slate-800/80 rounded-2xl p-4 shadow-lg">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">Gen AI 30-Day Mastery</h1>
+            <p class="text-[11px] text-slate-400 font-medium">1 hr/day • Learn, Build &amp; Teach-Back</p>
+          </div>
+        </div>
+
+        <!-- Add to Home Screen Help Button -->
+        <button id="pwaHelpBtn" type="button" aria-label="Add to Home Screen Instructions"
+          class="p-2.5 rounded-xl bg-navy-800 hover:bg-slate-700/80 active:scale-95 border border-slate-700/70 text-slate-300 hover:text-white transition shrink-0 flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">Pin App</span>
+        </button>
+      </div>
+
+      <!-- Key Metrics Row -->
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Active Day</div>
+          <div id="headerDayLabel" class="text-base font-extrabold text-amber-400 tabular-nums mt-0.5">Day 1/30</div>
+        </div>
+        <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Completed</div>
+          <div id="headerCompletedLabel" class="text-base font-extrabold text-blue-400 tabular-nums mt-0.5">0/30</div>
+        </div>
+        <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Streak</div>
+          <div id="headerStreakLabel" class="text-base font-extrabold text-emerald-400 tabular-nums mt-0.5">0 🔥</div>
+        </div>
+      </div>
+
+      <!-- Completion Progress Bar -->
+      <div class="mb-3.5">
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 mb-1.5">
+          <span>Overall Mastery Progress</span>
+          <span id="headerPercentLabel" class="text-blue-400 font-bold tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden border border-slate-800">
+          <div id="headerProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Interactive 30-Day Visual Grid (6x5 tiles) -->
+      <div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
+          <span class="font-semibold text-slate-300">30-Day Roadmap Grid</span>
+          <div class="flex items-center gap-2.5 text-[10px]">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-blue-500 inline-block"></span>Done</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-amber-500 inline-block"></span>Active</span>
+          </div>
+        </div>
+        <div id="dayGrid" class="grid grid-cols-6 gap-1.5 sm:gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. FLEXIBLE DAILY SCHEDULE & 60-MINUTE SPLIT TIMER -->
+    <section class="bg-navy-900 border border-slate-800/90 rounded-2xl p-4 shadow-lg space-y-4">
+      <!-- Schedule Header -->
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <h2 class="text-sm font-bold text-white uppercase tracking-wide">Today's Study Schedule</h2>
+          </div>
+          <p class="text-[11px] text-amber-300/90 font-medium mt-0.5">Flexible anytime today — never skip a day.</p>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="scheduledTimeDisplay" class="text-lg font-extrabold text-white tabular-nums leading-tight">--:--</div>
+          <div id="scheduleCountdown" class="text-[11px] font-semibold text-blue-400 tabular-nums">Calculating...</div>
+        </div>
+      </div>
+
+      <!-- Quick Postpone Controls -->
+      <div class="bg-navy-950/70 border border-slate-800/90 rounded-xl p-2.5">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Postpone (Strictly Today)</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-postpone="30"
+            class="postpone-btn py-2 px-1 rounded-lg bg-navy-800 hover:bg-slate-700 active:scale-95 border border-slate-700/70 text-xs font-bold text-slate-200 transition">
+            +30m
+          </button>
+          <button type="button" data-postpone="60"
+            class="postpone-btn py-2 px-1 rounded-lg bg-navy-800 hover:bg-slate-700 active:scale-95 border border-slate-700/70 text-xs font-bold text-slate-200 transition">
+            +1h
+          </button>
+          <button type="button" data-postpone="120"
+            class="postpone-btn py-2 px-1 rounded-lg bg-navy-800 hover:bg-slate-700 active:scale-95 border border-slate-700/70 text-xs font-bold text-slate-200 transition">
+            +2h
+          </button>
+          <label class="relative flex items-center justify-center py-2 px-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/40 text-xs font-bold text-blue-300 cursor-pointer transition">
+            <span>Pick</span>
+            <input id="pickTimeInput" type="time" max="23:59"
+              class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="Pick study time for today" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 60-Minute Split Study Timer -->
+      <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <!-- Circular Progress Ring -->
+          <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <!-- Track -->
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="8" />
+              <!-- Progress Ring -->
+              <circle id="timerRing" cx="60" cy="60" r="52" fill="none" stroke="#3b82f6" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"
+                class="timer-ring-transition" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span id="timerDisplay" class="text-2xl font-extrabold text-white tabular-nums tracking-tight">60:00</span>
+              <span id="timerPhaseShort" class="text-[10px] font-bold uppercase tracking-wider text-blue-400 mt-0.5">Learn</span>
+            </div>
+          </div>
+
+          <!-- Phase Breakdown & Controls -->
+          <div class="flex-1 w-full space-y-3">
+            <!-- Phase Legend Bar -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-semibold">
+                <span id="phaseTitleText" class="text-blue-400">Phase 1: Learn &amp; Hands-On (45m)</span>
+                <span id="elapsedLabel" class="text-slate-400 tabular-nums">00:00 / 60:00</span>
+              </div>
+              <!-- Split 45m / 15m Visual Bar -->
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden flex border border-slate-800">
+                <div class="w-3/4 h-full bg-blue-500/20 border-r border-slate-950 relative overflow-hidden">
+                  <div id="phase1Bar" class="h-full bg-blue-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="w-1/4 h-full bg-amber-500/20 relative overflow-hidden">
+                  <div id="phase2Bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-400">
+                <span>0–45m: Build</span>
+                <span class="text-amber-400/90">45–60m: Assess</span>
+              </div>
+            </div>
+
+            <!-- Timer Action Buttons -->
+            <div class="grid grid-cols-2 gap-2">
+              <button id="timerStartPauseBtn" type="button"
+                class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center justify-center gap-1.5">
+                <span id="timerStartPauseIcon">▶</span>
+                <span id="timerStartPauseText">Start 60m</span>
+              </button>
+              <button id="timerResetBtn" type="button"
+                class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-slate-200 text-xs font-bold transition">
+                Reset
+              </button>
+            </div>
+            <button id="skipToAssessBtn" type="button"
+              class="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+              Skip to 15m Assessment &amp; Teach-Back →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACTIVE DAY FOCUS CARD & GEMINI INTEGRATION -->
+    <section id="dayFocusCard" class="bg-navy-900 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-4 scroll-mt-4">
+      <!-- Top Bar: Day Pill + Prev/Next -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="focusDayBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold shrink-0">
+            DAY 1
+          </span>
+          <span id="focusModuleBadge" class="text-xs font-semibold text-blue-400 truncate">
+            Module 1: LLM Foundations &amp; APIs
+          </span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="prevDayBtn" type="button" aria-label="Previous Day"
+            class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-slate-700 active:scale-95 border border-slate-700/70 flex items-center justify-center text-slate-300 transition">
+            ‹
+          </button>
+          <button id="nextDayBtn" type="button" aria-label="Next Day"
+            class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-slate-700 active:scale-95 border border-slate-700/70 flex items-center justify-center text-slate-300 transition">
+            ›
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Subtopics -->
+      <div>
+        <h3 id="focusTitle" class="text-lg font-extrabold text-white leading-snug">
+          Tokens, Tokenizers, Embeddings &amp; Similarity
+        </h3>
+        <ul id="focusTopicsList" class="mt-2.5 space-y-1.5 text-sm text-slate-300">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Hands-On Mini-Build Box -->
+      <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3 flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-blue-400">Hands-On Mini-Build</div>
+          <div id="focusBuildText" class="text-sm font-semibold text-white mt-0.5">Tokenizer + embedding probe notebook</div>
+        </div>
+      </div>
+
+      <!-- One-Tap Learn with Gemini Buttons -->
+      <div class="space-y-2">
+        <button id="learnWithGeminiBtn" type="button"
+          class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 hover:from-blue-500 hover:to-indigo-400 active:scale-[0.98] text-white font-extrabold text-sm shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+          <span>Learn with Gemini (Copy Prompt &amp; Open)</span>
+        </button>
+
+        <button id="viewPromptBtn" type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-slate-700/80 active:scale-[0.98] border border-slate-700/80 text-slate-300 hover:text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span>View / Copy Master Tutor Prompt</span>
+        </button>
+      </div>
+
+      <!-- 3-Item Mastery Checklist -->
+      <div class="bg-navy-950/75 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Mastery Checklist</h4>
+          <span id="checklistProgress" class="text-[11px] font-bold text-amber-400 tabular-nums">0/3</span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900/90 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
+            <input type="checkbox" id="checkVisual" class="w-5 h-5 rounded accent-blue-500 shrink-0 cursor-pointer" />
+            <span class="text-sm text-slate-200 font-medium">Understood visually (mental models &amp; diagrams)</span>
+          </label>
+          <label class="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900/90 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
+            <input type="checkbox" id="checkHandsOn" class="w-5 h-5 rounded accent-blue-500 shrink-0 cursor-pointer" />
+            <span class="text-sm text-slate-200 font-medium">Built hands-on (ran code &amp; mini-build)</span>
+          </label>
+          <label class="flex items-center gap-3 p-2.5 rounded-lg bg-navy-900/90 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
+            <input type="checkbox" id="checkAssess" class="w-5 h-5 rounded accent-amber-500 shrink-0 cursor-pointer" />
+            <span class="text-sm text-slate-200 font-medium">Passed 15m Gemini assessment &amp; teach-back</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Personal Notes -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="dayNotesInput" class="text-xs font-bold uppercase tracking-wider text-slate-400">Personal Notes &amp; Key Takeaways</label>
+          <span id="notesSavedIndicator" class="text-[10px] font-semibold text-emerald-400 opacity-0 transition-opacity">Saved ✓</span>
+        </div>
+        <textarea id="dayNotesInput" rows="3" placeholder="Jot down commands, analogies, or questions from today's session..."
+          class="w-full rounded-xl bg-navy-950 border border-slate-800 focus:border-blue-500 focus:outline-none p-3 text-sm text-slate-200 placeholder-slate-500 resize-y transition"></textarea>
+      </div>
+
+      <!-- Mark Day Complete Button -->
+      <button id="toggleCompleteBtn" type="button"
+        class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+        <span id="toggleCompleteIcon">✓</span>
+        <span id="toggleCompleteText">Mark Day 1 Complete</span>
+      </button>
+    </section>
+
+    <!-- 4. COMPLETE 30-DAY CURRICULUM (7 MODULES ACCORDION) -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Full 30-Day Curriculum (7 Modules)</h2>
+        <button id="toggleAllModulesBtn" type="button" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition">
+          Expand All
+        </button>
+      </div>
+      <div id="modulesAccordion" class="space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL: ADD TO HOME SCREEN HELP -->
+  <div id="pwaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-navy-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Pin to Mobile Home Screen</h3>
+        <button id="closePwaModal" type="button" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Add this tracker to your home screen so it opens like a native app whenever you're ready for your daily 1-hour Gen AI session.
+      </p>
+
+      <div class="space-y-3">
+        <div class="bg-navy-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Android (Chrome)</div>
+          <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+            <li>Tap the <strong class="text-white">⋮ Menu</strong> icon in the top-right corner of Chrome.</li>
+            <li>Tap <strong class="text-white">Add to Home screen</strong> (or <strong class="text-white">Install app</strong>).</li>
+            <li>Tap <strong class="text-white">Add</strong> to place the icon on your home screen.</li>
+          </ol>
+        </div>
+
+        <div class="bg-navy-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-1.5">iPhone / iPad (Safari)</div>
+          <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+            <li>Tap the <strong class="text-white">Share</strong> button (square with up arrow) at the bottom.</li>
+            <li>Scroll down and tap <strong class="text-white">Add to Home Screen</strong>.</li>
+            <li>Tap <strong class="text-white">Add</strong> in the top-right corner.</li>
+          </ol>
+        </div>
+      </div>
+
+      <button id="gotItPwaBtn" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+        Got it!
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW / COPY MASTER TUTOR PROMPT -->
+  <div id="promptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-navy-900 border border-slate-700/80 rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Master Tutor Prompt</h3>
+          <p id="promptModalSubtitle" class="text-[11px] text-blue-400 font-medium">Day 1</p>
+        </div>
+        <button id="closePromptModal" type="button" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto bg-navy-950 border border-slate-800 rounded-xl p-3.5">
+        <pre id="promptPreviewText" class="text-xs text-slate-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 shrink-0 pt-1">
+        <button id="modalCopyPromptBtn" type="button"
+          class="py-3 rounded-xl bg-navy-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold transition">
+          Copy Prompt
+        </button>
+        <button id="modalOpenGeminiBtn" type="button"
+          class="py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+          Copy &amp; Open Gemini ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 w-[90%] max-w-sm">
+    <div class="bg-slate-900/95 border border-blue-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-semibold">
+      <span id="toastIcon" class="text-blue-400 text-base">✦</span>
+      <span id="toastMessage" class="leading-snug">Notification</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 30-DAY CURRICULUM DATA (7 MODULES)
+    // =========================================================================
+    const MODULES = [
+      { id: 1, name: "Module 1: LLM Foundations & APIs", daysRange: "Days 1–4" },
+      { id: 2, name: "Module 2: Context Engineering & AI Backend", daysRange: "Days 5–8" },
+      { id: 3, name: "Module 3: Production RAG", daysRange: "Days 9–12" },
+      { id: 4, name: "Module 4: Agents & Agentic Systems", daysRange: "Days 13–17" },
+      { id: 5, name: "Module 5: MCP, Evals & AI Security", daysRange: "Days 18–22" },
+      { id: 6, name: "Module 6: Cloud, Fine-Tuning & Inference", daysRange: "Days 23–26" },
+      { id: 7, name: "Module 7: Multimodal, Voice & Launch", daysRange: "Days 27–30" }
+    ];
+
+    const CURRICULUM = [
+      // Module 1
+      { day: 1, moduleId: 1, title: "Tokens, Tokenizers, Embeddings & Similarity", topics: ["BPE/tokenization", "Multilingual token differences", "Vector embeddings", "Cosine similarity"], build: "Tokenizer + embedding probe notebook" },
+      { day: 2, moduleId: 1, title: "Transformers, Attention, Decoding & Benchmarks", topics: ["Self-attention intuition", "Temperature & top-p sampling", "Reading LLM benchmarks honestly"], build: "Decoding parameter playground" },
+      { day: 3, moduleId: 1, title: "Model APIs — Streaming, Retries & Structured Output", topics: ["Calling LLM APIs reliably", "Exponential backoff retries", "Streaming responses", "Pydantic structured outputs"], build: "Reliable structured-output extractor" },
+      { day: 4, moduleId: 1, title: "Tool Calling, Cost/Latency & Local Models", topics: ["Function/tool calling loop", "Token cost & latency budgeting", "Running local open-weight models"], build: "One client that swaps any model" },
+      // Module 2
+      { day: 5, moduleId: 2, title: "Production Prompts, Context Budgets & Caching", topics: ["Prompts that survive production", "Treating context window as a budget", "Prompt ordering & caching"], build: "Token-budget prompt templates" },
+      { day: 6, moduleId: 2, title: "Conversation Memory & Versioned Prompts", topics: ["Short/long-term memory patterns", "Sliding windows & summarization", "Prompts as versioned code"], build: "Context assembler with a token budget" },
+      { day: 7, moduleId: 2, title: "AI Backend — FastAPI Streaming & Postgres", topics: ["FastAPI with Server-Sent Events (SSE)", "PostgreSQL data layer for chat history"], build: "Streaming FastAPI chat backend" },
+      { day: 8, moduleId: 2, title: "Multi-Tenancy, Fallbacks & Deployment", topics: ["Multi-tenancy & per-user quotas", "Model fallbacks & cost tracking", "Docker & CI/CD deploy"], build: "Deployed multi-user chat app" },
+      // Module 3
+      { day: 9, moduleId: 3, title: "Document Ingestion & Structure-Aware Chunking", topics: ["Ingesting messy PDFs and tables", "Chunking strategies that preserve hierarchy and structure"], build: "PDF & table ingestion pipeline" },
+      { day: 10, moduleId: 3, title: "Vector Search & Hybrid Retrieval", topics: ["Embeddings with pgvector", "BM25 keyword search + dense search", "Reciprocal Rank Fusion (RRF)"], build: "Hybrid search retriever" },
+      { day: 11, moduleId: 3, title: "Reranking, Query Rewriting & Multi-Hop", topics: ["Cross-encoder reranking", "Query rewriting", "Multi-hop retrieval for complex questions"], build: "Reranked multi-hop query pipeline" },
+      { day: 12, moduleId: 3, title: "Grounded Citations, RAG Evals & GraphRAG", topics: ["Grounded answers with inline citations", "RAG ablation evaluation", "GraphRAG & when not to use it"], build: "Production RAG + ablation table" },
+      // Module 4
+      { day: 13, moduleId: 4, title: "The Agent Loop & Tool Design", topics: ["ReAct/agent loop", "Stop controls", "Designing clean unambiguous agent tools"], build: "Single-agent tool loop with stop limits" },
+      { day: 14, moduleId: 4, title: "Agent Failure Modes, Budgets & Checkpoints", topics: ["How agents fail in production", "Token/step budgets & retries", "Durable checkpoints"], build: "Agent that resumes after a crash" },
+      { day: 15, moduleId: 4, title: "Human-in-the-Loop & LangGraph", topics: ["Pausing for human approval on risky actions", "State graphs with LangGraph"], build: "Human-approved action workflow" },
+      { day: 16, moduleId: 4, title: "Agentic Workflows & Plans as Data", topics: ["Gate, router, and vote patterns", "Plans as structured data (validate & replan)"], build: "Routed planning workflow" },
+      { day: 17, moduleId: 4, title: "Reflection, Multi-Agent Teams & Pass^k", topics: ["Reflection with external signals", "Manager vs handoff agent teams", "Measuring pass^k reliability"], build: "Multi-agent claims dispute desk" },
+      // Module 5
+      { day: 18, moduleId: 5, title: "MCP Fundamentals — Tools, Resources & Auth", topics: ["Model Context Protocol primitives (tools, resources, prompts)", "Transports & authentication"], build: "Local MCP client-server connection" },
+      { day: 19, moduleId: 5, title: "Publishing MCP Servers & A2A/Computer Use", topics: ["Building & publishing an installable MCP server", "A2A protocol", "Skills & computer use"], build: "MCP server a stranger can install" },
+      { day: 20, moduleId: 5, title: "Evals — Failure Datasets & Deterministic Scorers", topics: ["Growing eval sets from real failures", "Writing deterministic code-based scorers first"], build: "Failure-driven eval dataset + scorers" },
+      { day: 21, moduleId: 5, title: "Calibrated LLM-as-Judge & CI Tracing", topics: ["Calibrating LLM-as-a-judge", "Observability tracing", "Running evals automatically in CI"], build: "Eval harness for your RAG + agent" },
+      { day: 22, moduleId: 5, title: "AI Security, Guardrails & Governance", topics: ["Direct & indirect prompt injection", "Lethal trifecta & excessive agency", "PII redaction, red teaming, DPDP & governance"], build: "Red-team suite with 15+ attacks" },
+      // Module 6
+      { day: 23, moduleId: 6, title: "Cloud AI Architecture (AWS / GCP / Azure)", topics: ["Picking a cloud stack", "Managed search & model endpoints", "Managed identity (no API keys)", "Enterprise/on-prem deploys"], build: "Your RAG deployed on managed cloud" },
+      { day: 24, moduleId: 6, title: "Fine-Tuning Decisions & Data Prep", topics: ["When to fine-tune vs prompt/RAG", "Dataset curation & cleaning as the real bottleneck"], build: "Cleaned JSONL fine-tuning dataset" },
+      { day: 25, moduleId: 6, title: "LoRA, QLoRA, DPO & Verifiable RL", topics: ["Parameter-efficient fine-tuning (LoRA/QLoRA)", "Preference alignment (DPO)", "RL with verifiable rewards"], build: "QLoRA on a 7B model vs 4 baselines" },
+      { day: 26, moduleId: 6, title: "Inference Internals & vLLM Serving", topics: ["Prefill vs decode & KV cache", "Batching, quantisation, prefix caching & speculative decoding", "vLLM self-host vs API cost"], build: "vLLM server + p95 latency table" },
+      // Module 7
+      { day: 27, moduleId: 7, title: "Multimodal Vision & Document AI", topics: ["Vision-language models", "Visual document understanding", "Structured extraction from images/PDFs"], build: "Vision document analyzer" },
+      { day: 28, moduleId: 7, title: "Real-Time Voice Agents & Indic Voice", topics: ["Voice latency budgets", "Realtime audio plumbing & handling interruptions", "Indic voice pipelines"], build: "Voice agent that handles interruptions" },
+      { day: 29, moduleId: 7, title: "AI Coding Agents & Capstone Feature", topics: ["Plan-first workflow with AI coding agents", "Repo context files", "Shipping & writing up a capstone feature"], build: "Capstone shipped with an AI coding agent" },
+      { day: 30, moduleId: 7, title: "Portfolio, System Design & Job Hunt", topics: ["Targeting the right role", "5 high-impact projects (not 15)", "ATS resume/LinkedIn & AI system design interviews", "Offer negotiation"], build: "Tracked application funnel & portfolio" }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'genai_30_day_mastery_v1';
+
+    function getTodayDateString() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDefaultScheduleMinutes() {
+      const now = new Date();
+      let mins = now.getHours() * 60 + now.getMinutes() + 60; // Default: +1 hour from now
+      if (mins > 23 * 60 + 59) mins = 23 * 60 + 59; // Strictly today
+      return mins;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            selectedDay: parsed.selectedDay || 1,
+            completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+            checklists: parsed.checklists || {},
+            notes: parsed.notes || {},
+            scheduleDate: parsed.scheduleDate || getTodayDateString(),
+            scheduleMinutes: typeof parsed.scheduleMinutes === 'number' ? parsed.scheduleMinutes : getDefaultScheduleMinutes(),
+            expandedModules: Array.isArray(parsed.expandedModules) ? parsed.expandedModules : [1]
+          };
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+      }
+      return {
+        selectedDay: 1,
+        completedDays: [],
+        checklists: {},
+        notes: {},
+        scheduleDate: getTodayDateString(),
+        scheduleMinutes: getDefaultScheduleMinutes(),
+        expandedModules: [1]
+      };
+    }
+
+    let state = loadState();
+
+    // Reset daily schedule to today's default if a new calendar day started
+    if (state.scheduleDate !== getTodayDateString()) {
+      state.scheduleDate = getTodayDateString();
+      state.scheduleMinutes = getDefaultScheduleMinutes();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API CHIMES (GENTLE HARMONIC TONES)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playChime(type = 'phase') {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const freqs = type === 'complete' ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
+
+        freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.7);
+        });
+      } catch (e) {
+        console.warn('Audio chime skipped:', e);
+      }
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATION & CLIPBOARD HELPER
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message, icon = '✦') {
+      const toastEl = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toastEl.classList.remove('opacity-0', 'translate-y-3');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    // Reliable copy using document.execCommand('copy') for iframe & mobile compatibility
+    function copyTextToClipboard(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (e) {
+        console.error('Copy failed:', e);
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 5. MASTER TUTOR PROMPT GENERATOR
+    // =========================================================================
+    function generateMasterPrompt(dayObj) {
+      const mod = MODULES.find(m => m.id === dayObj.moduleId);
+      const topicsBullets = dayObj.topics.map(t => `- ${t}`).join('\n');
+
+      return `Act as my Personal Senior Gen AI Engineer & Master Tutor for Day ${dayObj.day}/30 of my Gen AI Mastery Plan.
+
+=== TODAY'S SESSION ===
+Module: ${mod ? mod.name : ''}
+Day ${dayObj.day}: ${dayObj.title}
+Core Topics to Master:
+${topicsBullets}
+Hands-On Mini-Build: ${dayObj.build}
+
+=== LEARNER PROFILE ===
+I am a beginner who knows basic Python and foundational concepts. My goal is to understand this topic so deeply that I can build it hands-on independently AND teach it clearly to someone else.
+
+=== STRICT 60-MINUTE TEACHING PROTOCOL ===
+1. VISUAL MENTAL MODELS FIRST (0–15 mins):
+   - Teach every subtopic end-to-end from first principles.
+   - Use crystal-clear ASCII/text flow diagrams, visual mental models, and practical real-world analogies so I can "see" how data moves under the hood.
+   - Highlight common beginner misconceptions and production gotchas.
+
+2. HANDS-ON WORKING CODE & MINI-BUILD (15–45 mins):
+   - Walk me step-by-step through building today's mini-build: "${dayObj.build}".
+   - Provide clean, runnable Python code with clear comments explaining WHY each line matters.
+   - Give me 1 small modification challenge to tweak and run on my own.
+   - Pause after each major concept to check my understanding before moving on.
+
+3. STRICT 15-MINUTE MASTERY ASSESSMENT & TEACH-BACK (45–60 mins):
+   - Once we finish the build (or when I say "Start 15-min assessment"), switch into Strict Examiner mode:
+     a) Ask me 3 practical scenario / debugging questions (one at a time) that test real-world application, not rote memorization.
+     b) Give me a Feynman Teach-Back challenge: ask me to explain today's core mechanism back to you as if I'm teaching a colleague on a whiteboard.
+   - Grade my answers honestly, point out any gaps, and DO NOT pass me until I can explain and apply "${dayObj.title}" accurately on my own.
+
+Let's begin! Start with the big-picture visual diagram and mental model for Day ${dayObj.day}.`;
+    }
+
+    // =========================================================================
+    // 6. SCHEDULE & COUNTDOWN LOGIC (STRICTLY CONSTRAINED TO TODAY)
+    // =========================================================================
+    function formatMinutesTo12H(totalMins) {
+      const h24 = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function formatMinutesTo24H(totalMins) {
+      const h24 = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      return `${String(h24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function updateScheduleUI() {
+      const now = new Date();
+      // Auto-rollover if midnight passed while open
+      if (state.scheduleDate !== getTodayDateString()) {
+        state.scheduleDate = getTodayDateString();
+        state.scheduleMinutes = getDefaultScheduleMinutes();
+        saveState();
+      }
+
+      document.getElementById('scheduledTimeDisplay').textContent = formatMinutesTo12H(state.scheduleMinutes);
+      document.getElementById('pickTimeInput').value = formatMinutesTo24H(state.scheduleMinutes);
+
+      const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(state.scheduleMinutes / 60), state.scheduleMinutes % 60, 0);
+      const diffMs = targetDate.getTime() - now.getTime();
+      const countdownEl = document.getElementById('scheduleCountdown');
+
+      if (diffMs <= 0) {
+        countdownEl.textContent = "Session time! Start anytime";
+        countdownEl.className = "text-[11px] font-bold text-amber-400 tabular-nums";
+      } else {
+        const totalSec = Math.floor(diffMs / 1000);
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const str = hrs > 0
+          ? `Starts in ${hrs}h ${String(mins).padStart(2, '0')}m`
+          : `Starts in ${mins}m ${String(secs).padStart(2, '0')}s`;
+        countdownEl.textContent = str;
+        countdownEl.className = "text-[11px] font-semibold text-blue-400 tabular-nums";
+      }
+    }
+
+    function postponeSchedule(addMins) {
+      const now = new Date();
+      const currentNowMins = now.getHours() * 60 + now.getMinutes();
+      const baseMins = Math.max(state.scheduleMinutes, currentNowMins);
+      let nextMins = baseMins + addMins;
+      const maxTodayMins = 23 * 60 + 59;
+
+      if (nextMins >= maxTodayMins) {
+        state.scheduleMinutes = maxTodayMins;
+        showToast("Clamped to 11:59 PM — finish today, never skip a day!", "⏰");
+      } else {
+        state.scheduleMinutes = nextMins;
+        showToast(`Rescheduled for ${formatMinutesTo12H(state.scheduleMinutes)} today`, "⏰");
+      }
+      saveState();
+      updateScheduleUI();
+    }
+
+    // =========================================================================
+    // 7. 60-MINUTE SPLIT STUDY TIMER (45m BUILD + 15m ASSESS)
+    // =========================================================================
+    const TOTAL_SECONDS = 60 * 60;      // 3600s
+    const PHASE1_SECONDS = 45 * 60;     // 2700s
+    const RING_CIRCUMFERENCE = 326.73;  // 2 * PI * 52
+
+    let timerElapsed = 0;
+    let timerInterval = null;
+    let timerRunning = false;
+    let phaseChimePlayed = false;
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const remaining = Math.max(0, TOTAL_SECONDS - timerElapsed);
+      const inPhase2 = timerElapsed >= PHASE1_SECONDS;
+
+      document.getElementById('timerDisplay').textContent = formatMMSS(remaining);
+      document.getElementById('elapsedLabel').textContent = `${formatMMSS(timerElapsed)} / 60:00`;
+
+      // Ring progress
+      const ringEl = document.getElementById('timerRing');
+      const fractionDone = timerElapsed / TOTAL_SECONDS;
+      ringEl.style.strokeDashoffset = (RING_CIRCUMFERENCE * fractionDone).toFixed(2);
+      ringEl.setAttribute('stroke', inPhase2 ? '#f59e0b' : '#3b82f6');
+
+      // Phase labels
+      const phaseShortEl = document.getElementById('timerPhaseShort');
+      const phaseTitleEl = document.getElementById('phaseTitleText');
+      if (remaining === 0) {
+        phaseShortEl.textContent = 'Done!';
+        phaseShortEl.className = 'text-[10px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5';
+        phaseTitleEl.textContent = '60-Min Session Complete!';
+        phaseTitleEl.className = 'text-emerald-400';
+      } else if (inPhase2) {
+        phaseShortEl.textContent = 'Assess';
+        phaseShortEl.className = 'text-[10px] font-bold uppercase tracking-wider text-amber-400 mt-0.5';
+        phaseTitleEl.textContent = 'Phase 2: 15m Assessment & Teach-Back';
+        phaseTitleEl.className = 'text-amber-400';
+      } else {
+        phaseShortEl.textContent = 'Learn';
+        phaseShortEl.className = 'text-[10px] font-bold uppercase tracking-wider text-blue-400 mt-0.5';
+        phaseTitleEl.textContent = 'Phase 1: Learn & Hands-On (45m)';
+        phaseTitleEl.className = 'text-blue-400';
+      }
+
+      // Split bar fills
+      const p1Pct = Math.min(100, (timerElapsed / PHASE1_SECONDS) * 100);
+      const p2Pct = timerElapsed > PHASE1_SECONDS
+        ? Math.min(100, ((timerElapsed - PHASE1_SECONDS) / (TOTAL_SECONDS - PHASE1_SECONDS)) * 100)
+        : 0;
+      document.getElementById('phase1Bar').style.width = `${p1Pct}%`;
+      document.getElementById('phase2Bar').style.width = `${p2Pct}%`;
+
+      // Start/Pause button state
+      const btnText = document.getElementById('timerStartPauseText');
+      const btnIcon = document.getElementById('timerStartPauseIcon');
+      if (timerRunning) {
+        btnText.textContent = 'Pause';
+        btnIcon.textContent = '❚❚';
+      } else {
+        btnText.textContent = timerElapsed > 0 && remaining > 0 ? 'Resume' : 'Start 60m';
+        btnIcon.textContent = '▶';
+      }
+    }
+
+    function startOrPauseTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (timerElapsed >= TOTAL_SECONDS) {
+          timerElapsed = 0;
+          phaseChimePlayed = false;
+        }
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          timerElapsed++;
+          if (timerElapsed === PHASE1_SECONDS && !phaseChimePlayed) {
+            phaseChimePlayed = true;
+            playChime('phase');
+            showToast("45 mins done! Time for your 15-min Gemini Assessment & Teach-Back.", "🔔");
+          }
+          if (timerElapsed >= TOTAL_SECONDS) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            playChime('complete');
+            showToast("60-min session complete! Mark your day done when ready.", "🎉");
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerElapsed = 0;
+      phaseChimePlayed = false;
+      updateTimerUI();
+    }
+
+    function skipToAssessment() {
+      timerElapsed = PHASE1_SECONDS;
+      phaseChimePlayed = true;
+      playChime('phase');
+      showToast("Jumped to 15-Min Assessment & Teach-Back phase!", "⚡");
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 8. RENDER DASHBOARD, 30-DAY GRID, FOCUS CARD & ACCORDION
+    // =========================================================================
+    function computeStreak() {
+      if (state.completedDays.length === 0) return 0;
+      const sorted = [...state.completedDays].sort((a, b) => a - b);
+      // Calculate longest contiguous run ending at the highest completed day
+      let streak = 1;
+      for (let i = sorted.length - 1; i > 0; i--) {
+        if (sorted[i] - sorted[i - 1] === 1) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderHeaderAndGrid() {
+      const completedCount = state.completedDays.length;
+      const pct = Math.round((completedCount / 30) * 100);
+      const streak = computeStreak();
+
+      document.getElementById('headerDayLabel').textContent = `Day ${state.selectedDay}/30`;
+      document.getElementById('headerCompletedLabel').textContent = `${completedCount}/30`;
+      document.getElementById('headerStreakLabel').textContent = `${streak} 🔥`;
+      document.getElementById('headerPercentLabel').textContent = `${pct}%`;
+      document.getElementById('headerProgressBar').style.width = `${pct}%`;
+
+      const gridEl = document.getElementById('dayGrid');
+      gridEl.innerHTML = '';
+
+      for (let d = 1; d <= 30; d++) {
+        const isCompleted = state.completedDays.includes(d);
+        const isActive = state.selectedDay === d;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = d;
+        btn.setAttribute('aria-label', `Jump to Day ${d}`);
+
+        let classes = 'h-9 sm:h-10 rounded-lg text-xs font-extrabold tabular-nums transition active:scale-90 flex items-center justify-center border ';
+        if (isActive) {
+          classes += 'bg-amber-500 text-slate-950 border-amber-300 glow-amber scale-[1.03]';
+        } else if (isCompleted) {
+          classes += 'bg-blue-600 text-white border-blue-400/70 glow-blue';
+        } else {
+          classes += 'bg-navy-950/90 text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200';
+        }
+        btn.className = classes;
+
+        btn.addEventListener('click', () => {
+          selectDay(d, true);
+        });
+        gridEl.appendChild(btn);
+      }
+    }
+
+    function renderFocusCard() {
+      const dayObj = CURRICULUM.find(c => c.day === state.selectedDay) || CURRICULUM[0];
+      const mod = MODULES.find(m => m.id === dayObj.moduleId);
+      const isCompleted = state.completedDays.includes(dayObj.day);
+
+      document.getElementById('focusDayBadge').textContent = `DAY ${dayObj.day}`;
+      document.getElementById('focusModuleBadge').textContent = mod ? mod.name : '';
+      document.getElementById('focusTitle').textContent = dayObj.title;
+      document.getElementById('focusBuildText').textContent = dayObj.build;
+
+      // Topics list
+      const listEl = document.getElementById('focusTopicsList');
+      listEl.innerHTML = dayObj.topics.map(topic => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></span>
+          <span>${topic}</span>
+        </li>
+      `).join('');
+
+      // Checklist state
+      const checks = state.checklists[dayObj.day] || { visual: false, handsOn: false, assess: false };
+      document.getElementById('checkVisual').checked = !!checks.visual;
+      document.getElementById('checkHandsOn').checked = !!checks.handsOn;
+      document.getElementById('checkAssess').checked = !!checks.assess;
+
+      const checkedCount = [checks.visual, checks.handsOn, checks.assess].filter(Boolean).length;
+      document.getElementById('checklistProgress').textContent = `${checkedCount}/3`;
+
+      // Notes
+      document.getElementById('dayNotesInput').value = state.notes[dayObj.day] || '';
+
+      // Complete Button
+      const completeBtn = document.getElementById('toggleCompleteBtn');
+      const completeIcon = document.getElementById('toggleCompleteIcon');
+      const completeText = document.getElementById('toggleCompleteText');
+      if (isCompleted) {
+        completeBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 active:scale-[0.98] border border-blue-500/50 text-blue-300 font-extrabold text-sm transition flex items-center justify-center gap-2';
+        completeIcon.textContent = '✓';
+        completeText.textContent = `Day ${dayObj.day} Completed (Tap to Undo)`;
+      } else {
+        completeBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2';
+        completeIcon.textContent = '✓';
+        completeText.textContent = `Mark Day ${dayObj.day} Complete`;
+      }
+
+      // Prev / Next availability
+      document.getElementById('prevDayBtn').disabled = dayObj.day <= 1;
+      document.getElementById('prevDayBtn').classList.toggle('opacity-40', dayObj.day <= 1);
+      document.getElementById('nextDayBtn').disabled = dayObj.day >= 30;
+      document.getElementById('nextDayBtn').classList.toggle('opacity-40', dayObj.day >= 30);
+    }
+
+    function renderModulesAccordion() {
+      const container = document.getElementById('modulesAccordion');
+      container.innerHTML = '';
+
+      MODULES.forEach(mod => {
+        const modDays = CURRICULUM.filter(c => c.moduleId === mod.id);
+        const modDoneCount = modDays.filter(c => state.completedDays.includes(c.day)).length;
+        const isExpanded = state.expandedModules.includes(mod.id);
+
+        const card = document.createElement('div');
+        card.className = 'bg-navy-900 border border-slate-800/90 rounded-2xl overflow-hidden';
+
+        const headerBtn = document.createElement('button');
+        headerBtn.type = 'button';
+        headerBtn.className = 'w-full p-3.5 flex items-center justify-between gap-2 text-left hover:bg-navy-850 transition';
+        headerBtn.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/25 shrink-0">${mod.daysRange}</span>
+              <span class="text-[11px] font-bold text-slate-400 tabular-nums">${modDoneCount}/${modDays.length}</span>
+            </div>
+            <div class="text-sm font-bold text-white mt-1 truncate">${mod.name}</div>
+          </div>
+          <span class="text-slate-400 text-sm transition-transform duration-200 shrink-0 ${isExpanded ? 'rotate-180' : ''}">▾</span>
+        `;
+
+        headerBtn.addEventListener('click', () => {
+          if (state.expandedModules.includes(mod.id)) {
+            state.expandedModules = state.expandedModules.filter(id => id !== mod.id);
+          } else {
+            state.expandedModules.push(mod.id);
+          }
+          saveState();
+          renderModulesAccordion();
+        });
+
+        card.appendChild(headerBtn);
+
+        if (isExpanded) {
+          const body = document.createElement('div');
+          body.className = 'px-3 pb-3 pt-1 space-y-1.5 border-t border-slate-800/70';
+
+          modDays.forEach(d => {
+            const done = state.completedDays.includes(d.day);
+            const active = state.selectedDay === d.day;
+
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = `w-full p-2.5 rounded-xl text-left flex items-center gap-2.5 transition border ${
+              active
+                ? 'bg-amber-500/10 border-amber-500/50'
+                : 'bg-navy-950/70 border-slate-800/80 hover:border-slate-700'
+            }`;
+
+            row.innerHTML = `
+              <div class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${
+                done
+                  ? 'bg-blue-600 text-white'
+                  : active
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'bg-navy-800 text-slate-400'
+              }">
+                ${done ? '✓' : d.day}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold ${active ? 'text-amber-300' : 'text-slate-100'} truncate">Day ${d.day}: ${d.title}</div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">Build: ${d.build}</div>
+              </div>
+              <span class="text-slate-500 text-xs shrink-0">›</span>
+            `;
+
+            row.addEventListener('click', () => selectDay(d.day, true));
+            body.appendChild(row);
+          });
+
+          card.appendChild(body);
+        }
+
+        container.appendChild(card);
+      });
+
+      // Update Expand/Collapse All button text
+      const allExpanded = state.expandedModules.length === MODULES.length;
+      document.getElementById('toggleAllModulesBtn').textContent = allExpanded ? 'Collapse All' : 'Expand All';
+    }
+
+    function selectDay(dayNum, shouldScroll = false) {
+      state.selectedDay = Math.max(1, Math.min(30, dayNum));
+      const dayObj = CURRICULUM.find(c => c.day === state.selectedDay);
+      if (dayObj && !state.expandedModules.includes(dayObj.moduleId)) {
+        state.expandedModules.push(dayObj.moduleId);
+      }
+      saveState();
+      renderHeaderAndGrid();
+      renderFocusCard();
+      renderModulesAccordion();
+
+      if (shouldScroll) {
+        document.getElementById('dayFocusCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+    function attachEvents() {
+      // Postpone quick buttons
+      document.querySelectorAll('.postpone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mins = parseInt(btn.getAttribute('data-postpone'), 10);
+          postponeSchedule(mins);
+        });
+      });
+
+      // Pick exact time input
+      document.getElementById('pickTimeInput').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        const [h, m] = val.split(':').map(Number);
+        const total = Math.min(23 * 60 + 59, h * 60 + m);
+        state.scheduleMinutes = total;
+        saveState();
+        updateScheduleUI();
+        showToast(`Study time set to ${formatMinutesTo12H(total)} today`, "⏰");
+      });
+
+      // Timer buttons
+      document.getElementById('timerStartPauseBtn').addEventListener('click', startOrPauseTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+      document.getElementById('skipToAssessBtn').addEventListener('click', skipToAssessment);
+
+      // Prev / Next Day
+      document.getElementById('prevDayBtn').addEventListener('click', () => {
+        if (state.selectedDay > 1) selectDay(state.selectedDay - 1, false);
+      });
+      document.getElementById('nextDayBtn').addEventListener('click', () => {
+        if (state.selectedDay < 30) selectDay(state.selectedDay + 1, false);
+      });
+
+      // Learn with Gemini (One-Tap)
+      document.getElementById('learnWithGeminiBtn').addEventListener('click', () => {
+        const dayObj = CURRICULUM.find(c => c.day === state.selectedDay);
+        const prompt = generateMasterPrompt(dayObj);
+        copyTextToClipboard(prompt);
+        showToast("Master Prompt copied! Paste it into Gemini", "✨");
+        window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      });
+
+      // View / Copy Prompt Modal
+      const promptModal = document.getElementById('promptModal');
+      document.getElementById('viewPromptBtn').addEventListener('click', () => {
+        const dayObj = CURRICULUM.find(c => c.day === state.selectedDay);
+        document.getElementById('promptModalSubtitle').textContent = `Day ${dayObj.day}: ${dayObj.title}`;
+        document.getElementById('promptPreviewText').textContent = generateMasterPrompt(dayObj);
+        promptModal.classList.remove('hidden');
+        promptModal.classList.add('flex');
+      });
+
+      const closePrompt = () => {
+        promptModal.classList.add('hidden');
+        promptModal.classList.remove('flex');
+      };
+      document.getElementById('closePromptModal').addEventListener('click', closePrompt);
+      promptModal.addEventListener('click', (e) => { if (e.target === promptModal) closePrompt(); });
+
+      document.getElementById('modalCopyPromptBtn').addEventListener('click', () => {
+        const text = document.getElementById('promptPreviewText').textContent;
+        copyTextToClipboard(text);
+        showToast("Master Prompt copied to clipboard!", "📋");
+      });
+
+      document.getElementById('modalOpenGeminiBtn').addEventListener('click', () => {
+        const text = document.getElementById('promptPreviewText').textContent;
+        copyTextToClipboard(text);
+        showToast("Master Prompt copied! Paste it into Gemini", "✨");
+        window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+        closePrompt();
+      });
+
+      // Mastery Checkboxes
+      const updateChecklist = () => {
+        const d = state.selectedDay;
+        state.checklists[d] = {
+          visual: document.getElementById('checkVisual').checked,
+          handsOn: document.getElementById('checkHandsOn').checked,
+          assess: document.getElementById('checkAssess').checked
+        };
+        saveState();
+        const count = Object.values(state.checklists[d]).filter(Boolean).length;
+        document.getElementById('checklistProgress').textContent = `${count}/3`;
+      };
+      document.getElementById('checkVisual').addEventListener('change', updateChecklist);
+      document.getElementById('checkHandsOn').addEventListener('change', updateChecklist);
+      document.getElementById('checkAssess').addEventListener('change', updateChecklist);
+
+      // Personal Notes auto-save
+      let notesFadeTimeout = null;
+      document.getElementById('dayNotesInput').addEventListener('input', (e) => {
+        state.notes[state.selectedDay] = e.target.value;
+        saveState();
+        const indicator = document.getElementById('notesSavedIndicator');
+        indicator.classList.remove('opacity-0');
+        clearTimeout(notesFadeTimeout);
+        notesFadeTimeout = setTimeout(() => indicator.classList.add('opacity-0'), 1400);
+      });
+
+      // Mark Day Complete Toggle
+      document.getElementById('toggleCompleteBtn').addEventListener('click', () => {
+        const d = state.selectedDay;
+        if (state.completedDays.includes(d)) {
+          state.completedDays = state.completedDays.filter(x => x !== d);
+          showToast(`Day ${d} marked incomplete`, "↩");
+        } else {
+          state.completedDays.push(d);
+          playChime('complete');
+          showToast(`Day ${d} Mastered! Awesome consistency.`, "🔥");
+        }
+        saveState();
+        renderHeaderAndGrid();
+        renderFocusCard();
+        renderModulesAccordion();
+      });
+
+      // Expand/Collapse All Modules
+      document.getElementById('toggleAllModulesBtn').addEventListener('click', () => {
+        if (state.expandedModules.length === MODULES.length) {
+          state.expandedModules = [];
+        } else {
+          state.expandedModules = MODULES.map(m => m.id);
+        }
+        saveState();
+        renderModulesAccordion();
+      });
+
+      // Add to Home Screen Modal
+      const pwaModal = document.getElementById('pwaModal');
+      const openPwa = () => { pwaModal.classList.remove('hidden'); pwaModal.classList.add('flex'); };
+      const closePwa = () => { pwaModal.classList.add('hidden'); pwaModal.classList.remove('flex'); };
+      document.getElementById('pwaHelpBtn').addEventListener('click', openPwa);
+      document.getElementById('closePwaModal').addEventListener('click', closePwa);
+      document.getElementById('gotItPwaBtn').addEventListener('click', closePwa);
+      pwaModal.addEventListener('click', (e) => { if (e.target === pwaModal) closePwa(); });
+    }
+
+    // =========================================================================
+    // 10. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      attachEvents();
+      renderHeaderAndGrid();
+      renderFocusCard();
+      renderModulesAccordion();
+      updateScheduleUI();
+      updateTimerUI();
+      setInterval(updateScheduleUI, 1000);
+    });
+  </script>
+</body>
+</html>
